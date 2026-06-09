@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChefMind Recipe Saver</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke="#088395" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>ChefMind</h1>
+      </div>
+    </div>
+
+    <!-- Not Logged In State -->
+    <div id="notLoggedIn" class="state hidden">
+      <div class="icon-container">
+        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+      <h2>Sign In Required</h2>
+      <p>Please sign in to ChefMind to save recipes from websites.</p>
+      <button id="openChefMind" class="btn btn-primary">Open ChefMind</button>
+    </div>
+
+    <!-- Logged In State -->
+    <div id="loggedIn" class="state hidden">
+      <div class="user-info">
+        <div class="user-avatar">
+          <span id="userInitials"></span>
+        </div>
+        <div class="user-details">
+          <p class="user-name" id="userName"></p>
+          <p class="user-email" id="userEmail"></p>
+        </div>
+        <button id="logoutBtn" class="logout-btn" title="Sign out">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="current-page">
+        <div class="url-header">
+          <label>Current Page URL:</label>
+          <button id="editUrlBtn" class="edit-btn" title="Edit URL">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="url-display-wrapper">
+          <div class="url-display" id="currentUrl" title=""></div>
+        </div>
+        <div class="url-edit-container hidden" id="urlEditContainer">
+          <input type="text" id="urlInput" class="url-input" placeholder="Enter recipe URL">
+          <div class="url-edit-actions">
+            <button id="saveUrlBtn" class="btn btn-small btn-primary">Save</button>
+            <button id="cancelUrlBtn" class="btn btn-small btn-secondary">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="saveRecipe" class="btn btn-primary">
+        <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+        </svg>
+        <span id="saveRecipeText">Save Recipe</span>
+      </button>
+
+      <div id="progressSteps" class="progress-steps hidden">
+        <div class="progress-step" id="step1">
+          <div class="step-indicator"></div>
+          <span>Fetching page content...</span>
+        </div>
+        <div class="progress-step" id="step2">
+          <div class="step-indicator"></div>
+          <span>Parsing recipe with AI...</span>
+        </div>
+        <div class="progress-step" id="step3">
+          <div class="step-indicator"></div>
+          <span>Saving to your collection...</span>
+        </div>
+      </div>
+
+      <div id="status" class="status hidden"></div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading" class="state">
+      <div class="spinner"></div>
+      <p>Checking authentication...</p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

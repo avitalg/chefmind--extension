@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "ChefMind Recipe Saver",
+  "version": "1.0.0",
+  "description": "Save recipes from any website directly to your ChefMind collection",
+  "permissions": [
+    "activeTab",
+    "cookies"
+  ],
+  "host_permissions": [
+    "https://api.chefmind.net/*",
+    "https://chefmind.net/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
